@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Александр и Анна — 9 июля 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F3EC; --cream2:#EFE8DC; --sage:#A7B29C; --sage-l:#C6CEBC;
+  --rose:#CBA7A0; --ink:#3A3A35; --muted:#807D74;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:'Manrope',system-ui,sans-serif; font-weight:300; line-height:1.7;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif; font-weight:300}
+.wrap{width:min(680px,calc(100% - 40px)); margin:0 auto; padding:0 0 80px}
+section{padding:56px 0}
+.rule{display:flex; align-items:center; justify-content:center; gap:14px; color:var(--sage)}
+.rule::before,.rule::after{content:""; height:1px; flex:1; max-width:110px; background:linear-gradient(90deg,transparent,var(--sage-l),transparent)}
+.rule span{font-size:12px; letter-spacing:.3em; color:var(--rose)}
+
+/* ---- hero ---- */
+.hero{
+  min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; position:relative; padding:60px 20px;
+  background:
+    radial-gradient(120% 70% at 50% 0%, #FBF8F2 0%, rgba(251,248,242,0) 60%),
+    linear-gradient(180deg,#F9F6F0 0%, var(--cream) 45%, var(--cream2) 100%);
+}
+.hero::after{
+  content:""; position:absolute; inset:22px; border:1px solid rgba(167,178,156,.35);
+  pointer-events:none;
+}
+.hero .eyebrow{font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--muted); margin-bottom:26px}
+.hero h1{margin:0; font-size:clamp(44px,11vw,84px); line-height:1.02; letter-spacing:.01em}
+.hero h1 em{display:block; font-style:italic; font-size:.42em; color:var(--rose); margin:14px 0; letter-spacing:.06em}
+.hero .date{margin-top:26px; font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted)}
+.hero .place{margin-top:10px; font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--sage)}
+.countdown{display:flex; gap:26px; margin-top:44px}
+.countdown div{text-align:center; min-width:60px}
+.countdown b{display:block; font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:400; line-height:1}
+.countdown small{font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted)}
+
+/* ---- text ---- */
+.lead{font-size:19px; text-align:center; color:#4A4A43}
+.lead p{margin:0 0 18px}
+.names{font-family:'Cormorant Garamond',serif; font-size:26px; font-style:italic; text-align:center; color:var(--rose); margin:34px 0 0}
+
+/* ---- timeline ---- */
+.tl{list-style:none; margin:40px 0 0; padding:0}
+.tl li{
+  position:relative; padding:0 0 36px 84px; border-left:1px solid rgba(167,178,156,.5); margin-left:6px;
+}
+.tl li:last-child{padding-bottom:0; border-left-color:transparent}
+.tl li::before{
+  content:""; position:absolute; left:-5px; top:8px; width:9px; height:9px; border-radius:50%;
+  background:var(--cream); border:1px solid var(--sage);
+}
+.tl .time{
+  position:absolute; left:-84px; top:2px; width:70px; text-align:right;
+  font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--sage)
+}
+.tl h3{margin:0 0 4px; font-size:24px}
+.tl p{margin:0; color:var(--muted); font-size:15px}
+.tl a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rose); transition:.2s}
+.tl a:hover{color:var(--rose)}
+
+/* ---- rsvp ---- */
+.rsvp{background:#FBF8F2; border:1px solid rgba(167,178,156,.3); padding:34px 26px}
+.rsvp h2{margin:0 0 8px; font-size:32px; text-align:center}
+.rsvp .sub{text-align:center; color:var(--muted); font-size:14px; margin:0 0 28px}
+label{display:block; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:20px 0 8px}
+input[type=text],textarea,select{
+  width:100%; background:transparent; border:0; border-bottom:1px solid rgba(167,178,156,.6);
+  padding:8px 2px; font:inherit; font-size:16px; color:var(--ink); outline:none; transition:.2s;
+}
+input[type=text]:focus,textarea:focus,select:focus{border-bottom-color:var(--rose)}
+textarea{resize:vertical; min-height:70px}
+.radio{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
+.radio label{
+  margin:0; text-transform:none; letter-spacing:0; font-size:15px; color:var(--ink);
+  border:1px solid rgba(167,178,156,.55); padding:12px 20px; cursor:pointer; transition:.2s; flex:1; min-width:130px; text-align:center;
+}
+.radio input{position:absolute; opacity:0}
+.radio input:checked + span{color:var(--ink)}
+.radio label:has(input:checked){background:var(--sage-l); border-color:var(--sage)}
+button{
+  margin-top:32px; width:100%; padding:16px; border:1px solid var(--sage);
+  background:var(--sage); color:#FBF8F2; font:inherit; font-size:13px; letter-spacing:.22em;
+  text-transform:uppercase; cursor:pointer; transition:.2s;
+}
+button:hover{background:#98A48C; border-color:#98A48C}
+.note{margin:14px 0 0; font-size:12px; color:var(--muted); text-align:center}
+
+/* ---- footer ---- */
+footer{padding:60px 0 20px; text-align:center; color:var(--muted); font-size:13px; letter-spacing:.14em}
+footer .big{font-family:'Cormorant Garamond',serif; font-size:30px; font-style:italic; color:var(--rose); letter-spacing:0; margin-bottom:10px}
+
+@media(max-width:520px){
+  .tl li{padding-left:64px}
+  .tl .time{left:-64px; width:52px; font-size:19px}
+  .countdown{gap:14px}
+  .countdown b{font-size:32px}
+  section{padding:42px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow">Приглашение на свадьбу</div>
+  <h1>Александр<em>&amp;</em>Анна</h1>
+  <div class="date">9 июля 2027</div>
+  <div class="place">Санкт-Петербург</div>
+  <div class="countdown" id="cd">
+    <div><b id="d">—</b><small>дней</small></div>
+    <div><b id="h">—</b><small>часов</small></div>
+    <div><b id="m">—</b><small>минут</small></div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section>
+    <div class="rule"><span>✦</span></div>
+    <div class="lead" style="margin-top:34px">
+      <p>В этот день мы хотим быть рядом только с теми,<br>кто по-настоящему нам дорог.</p>
+      <p>Будем счастливы видеть тебя среди наших гостей.</p>
+    </div>
+    <div class="names">Александр и Анна</div>
+  </section>
+
+  <section>
+    <h2 style="text-align:center; font-size:32px; margin:0 0 4px">Как пройдёт день</h2>
+    <p style="text-align:center; color:var(--muted); font-size:14px; margin:0">9 июля 2027, пятница</p>
+
+    <ul class="tl">
+      <li>
+        <span class="time">11:40</span>
+        <h3>Торжественная регистрация</h3>
+        <p>Адмиралтейский отдел ЗАГС<br>
+        <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%201-%D1%8F%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B0%D1%80%D0%BC%D0%B5%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%206" target="_blank" rel="noopener">1-я Красноармейская ул., 6, лит. Б</a></p>
+      </li>
+      <li>
+        <span class="time">14:30</span>
+        <h3>Банкет</h3>
+        <p>Площадка Event Roof<br>
+        <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D1%80%D0%B5%D0%BA%D0%B8%20%D0%A4%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%2C%2059" target="_blank" rel="noopener">наб. реки Фонтанки, 59, БЦ «Лениздат», 6 этаж</a></p>
+      </li>
+    </ul>
+
+    <p style="text-align:center; font-size:14px; color:var(--muted); margin-top:34px">
+      Между регистрацией и банкетом — почти три часа, успеешь пройтись по центру.
+    </p>
+  </section>
+
+  <section class="rsvp">
+    <h2>Ты придёшь?</h2>
+    <p class="sub">Ответь до 1 июня 2027 — поможешь нам всё рассчитать</p>
+
+    <form id="rsvp">
+      <label for="name">Имя</label>
+      <input type="text" id="name" name="name" placeholder="Как тебя представить" required>
+
+      <label>Придёшь?</label>
+      <div class="radio">
+        <label><input type="radio" name="go" value="Буду" checked><span>Буду</span></label>
+        <label><input type="radio" name="go" value="К сожалению, не смогу"><span>Не смогу</span></label>
+      </div>
+
+      <label for="with">С кем придёшь</label>
+      <input type="text" id="with" name="with" placeholder="Один / с парой / с детьми — как удобно">
+
+      <label for="food">Еда и напитки</label>
+      <textarea id="food" name="food" placeholder="Аллергии, что не ешь, что пьёшь"></textarea>
+
+      <button type="submit">Отправить ответ</button>
+      <p class="note">Откроется письмо — просто нажми «Отправить».</p>
+    </form>
+  </section>
+
+  <footer>
+    <div class="big">До встречи 9 июля</div>
+    Санкт-Петербург · 2027
+  </footer>
+</div>
+
+<script>
+// ---- обратный отсчёт ----
+const TARGET = new Date('2027-07-09T11:40:00+03:00');
+const p = n => String(n).padStart(2,'0');
+function tick(){
+  const ms = TARGET - Date.now();
+  if(ms <= 0){ document.getElementById('cd').innerHTML = '<div><b>Сегодня</b></div>'; return; }
+  document.getElementById('d').textContent = Math.floor(ms/86400000);
+  document.getElementById('h').textContent = p(Math.floor(ms/3600000)%24);
+  document.getElementById('m').textContent = p(Math.floor(ms/60000)%60);
+}
+tick(); setInterval(tick, 30000);
+
+// ---- анкета: собирает письмо ----
+// ЗАМЕНИ на свою почту
+const TG_TOKEN = '9046982816:AAEz0XYDNa9S4gZP1ErV9J_HoR2WEov5MXQ';   // токен от BotFather
+const TG_CHAT  = '295956465';        // твой chat_id
+
+document.getElementById('rsvp').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target;
+  const btn = f.querySelector('button');
+  const text =
+    '💌 Ответ с приглашения\n\n' +
+    'Имя: ' + f.name.value + '\n' +
+    'Приду: ' + f.querySelector('input[name=go]:checked').value + '\n' +
+    'С кем: ' + (f.with.value || '—') + '\n' +
+    'Еда и напитки: ' + (f.food.value || '—');
+
+  btn.disabled = true; btn.textContent = 'Отправляю…';
+  try {
+    const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({chat_id: TG_CHAT, text})
+    });
+    if(!r.ok) throw new Error();
+    f.innerHTML = '<p style="text-align:center;font-size:18px;margin:20px 0">Спасибо! Ответ у нас 💛</p>';
+  } catch {
+    btn.disabled = false; btn.textContent = 'Отправить ответ';
+    alert('Не ушло. Попробуй ещё раз или напиши нам лично.');
+  }
+});
+
+</script>
+</body>
+</html>
