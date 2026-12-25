@@ -5,209 +5,205 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Александр и Анна — 9 июля 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
 :root{
-  --cream:#F7F3EC; --cream2:#EFE8DC; --sage:#A7B29C; --sage-l:#C6CEBC;
-  --rose:#CBA7A0; --ink:#3A3A35; --muted:#807D74;
+  --cream:#F7F3EC; --cream2:#EFE8DC; --paper:#FBF8F2;
+  --sage:#A7B29C; --sage-d:#8A9880; --sage-l:#C6CEBC;
+  --rose:#C49A92; --rose-d:#A9776E;
+  --ink:#3A3A35; --ink2:#4A4A43; --muted:#807D74;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; background:var(--cream); color:var(--ink);
-  font-family:'Manrope',system-ui,sans-serif; font-weight:300; line-height:1.7;
-  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1}
+p{margin:0}
+a{color:inherit}
+button{font:inherit}
+
+.wrap{width:min(640px,calc(100% - 40px));margin:0 auto;padding:0 0 40px}
+section{padding:64px 0}
+
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--rose);font-size:12px;letter-spacing:.3em}
+.ornament::before,.ornament::after{content:"";height:1px;width:72px;background:linear-gradient(90deg,transparent,var(--sage-l))}
+.ornament::after{background:linear-gradient(90deg,var(--sage-l),transparent)}
+.h-section{font-size:clamp(34px,8vw,44px);text-align:center;margin:22px 0 8px}
+.kicker{text-align:center;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s cubic-bezier(.23,.7,.25,1)}
+.js .reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  *{animation:none!important;transition-duration:.01ms!important}
 }
-h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif; font-weight:300}
-.wrap{width:min(680px,calc(100% - 40px)); margin:0 auto; padding:0 0 80px}
-section{padding:56px 0}
-.rule{display:flex; align-items:center; justify-content:center; gap:14px; color:var(--sage)}
-.rule::before,.rule::after{content:""; height:1px; flex:1; max-width:110px; background:linear-gradient(90deg,transparent,var(--sage-l),transparent)}
-.rule span{font-size:12px; letter-spacing:.3em; color:var(--rose)}
 
-/* ---- секция-заголовок ---- */
-.sec-head{text-align:center}
-.sec-head h2{margin:0 0 6px; font-size:clamp(28px,7vw,34px); line-height:1.15}
-.sec-head .sub{color:var(--muted); font-size:14px; margin:0}
-.sec-orn{display:flex; align-items:center; justify-content:center; gap:10px; color:var(--rose); margin-top:-6px}
-.sec-orn::before,.sec-orn::after{content:""; height:1px; width:42px; background:linear-gradient(90deg,transparent,var(--sage-l))}
-.sec-orn::after{background:linear-gradient(90deg,var(--sage-l),transparent)}
-
-/* ---- плавное появление ---- */
-.reveal{opacity:0; transform:translateY(18px); transition:opacity .9s ease, transform .9s cubic-bezier(.23,.7,.25,1)}
-.reveal.on{opacity:1; transform:none}
-@media (prefers-reduced-motion: reduce){.reveal{opacity:1; transform:none}}
-
-/* ---- hero ---- */
-.hero{
-  min-height:100svh; display:flex; flex-direction:column; justify-content:center; align-items:center;
-  text-align:center; position:relative; padding:60px 20px;
+/* ---------- Конверт ---------- */
+#intro{
+  position:fixed;inset:0;z-index:100;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:38px;
   background:
-    radial-gradient(120% 70% at 50% 0%, #FBF8F2 0%, rgba(251,248,242,0) 60%),
-    linear-gradient(180deg,#F9F6F0 0%, var(--cream) 45%, var(--cream2) 100%);
-}
-.hero::after{
-  content:""; position:absolute; inset:22px; border:1px solid rgba(167,178,156,.35);
-  pointer-events:none;
-}
-/* угловые завитушки рамки */
-.hero-frame{position:absolute; inset:22px; pointer-events:none}
-.hero-frame i{
-  position:absolute; width:26px; height:26px; border-color:rgba(167,178,156,.7); border-style:solid;
-}
-.hero-frame i:nth-child(1){left:-1px; top:-1px; border-width:1.5px 0 0 1.5px}
-.hero-frame i:nth-child(2){right:-1px; top:-1px; border-width:1.5px 1.5px 0 0}
-.hero-frame i:nth-child(3){left:-1px; bottom:-1px; border-width:0 0 1.5px 1.5px}
-.hero-frame i:nth-child(4){right:-1px; bottom:-1px; border-width:0 1.5px 1.5px 0}
-.hero .eyebrow{font-size:11px; letter-spacing:.42em; text-transform:uppercase; color:var(--muted); margin-bottom:26px}
-.hero h1{margin:0; font-size:clamp(44px,11vw,84px); line-height:1.02; letter-spacing:.01em}
-.hero h1 em{display:block; font-style:italic; font-size:.42em; color:var(--rose); margin:14px 0; letter-spacing:.06em}
-.hero .date{margin-top:26px; display:flex; align-items:center; justify-content:center; gap:14px; font-size:15px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted)}
-.hero .date::before,.hero .date::after{content:""; height:1px; width:60px; background:linear-gradient(90deg,transparent,var(--sage-l),transparent)}
-.hero .place{margin-top:10px; font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--sage)}
-.countdown{display:flex; gap:26px; margin-top:44px}
-.countdown div{text-align:center; min-width:60px}
-.countdown b{display:block; font-family:'Cormorant Garamond',serif; font-size:40px; font-weight:400; line-height:1}
-.countdown small{font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--muted)}
-.hero .scroll-hint{
-  position:absolute; bottom:38px; left:50%; transform:translateX(-50%);
-  font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px;
-  color:var(--rose); letter-spacing:.04em; animation:introPulse 2.6s ease-in-out infinite;
-}
-
-/* ---- text ---- */
-.lead{font-size:19px; text-align:center; color:#4A4A43}
-.lead p{margin:0 0 18px}
-.names{font-family:'Cormorant Garamond',serif; font-size:26px; font-style:italic; text-align:center; color:var(--rose); margin:34px 0 0}
-
-/* ---- timeline ---- */
-.tl{list-style:none; margin:40px 0 0; padding:0}
-.tl li{
-  position:relative; padding:0 0 36px 84px; border-left:2px solid var(--sage-l); margin-left:6px;
-  transition: all 0.3s ease;
-}
-.tl li:hover {
-  transform: translateX(5px);
-  border-color: var(--rose);
-}
-.tl li:last-child{padding-bottom:0; border-left-color:transparent}
-.tl li::before{
-  content:""; position:absolute; left:-5px; top:8px; width:9px; height:9px; border-radius:50%;
-  background:var(--cream); border:1px solid var(--sage);
-}
-.tl .time{
-  position:absolute; left:-84px; top:2px; width:70px; text-align:right;
-  font-family:'Cormorant Garamond',serif; font-size:22px; color:var(--sage)
-}
-.tl h3{margin:0 0 4px; font-size:24px}
-.tl p{margin:0; color:var(--muted); font-size:15px}
-.tl a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--rose); transition:.2s}
-.tl a:hover{color:var(--rose)}
-
-/* ---- rsvp ---- */
-.rsvp{background:#FBF8F2; border:1px solid rgba(167,178,156,.3); padding:34px 26px}
-.rsvp h2{margin:0 0 8px; font-size:32px; text-align:center}
-.rsvp .sub{text-align:center; color:var(--muted); font-size:14px; margin:0 0 28px}
-label{display:block; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin:20px 0 8px}
-input[type=text],textarea,select{
-  width:100%; background:transparent; border:0; border-bottom:1px solid rgba(167,178,156,.6);
-  padding:8px 2px; font:inherit; font-size:16px; color:var(--ink); outline:none; transition:.2s;
-}
-input[type=text]:focus,textarea:focus,select:focus{border-bottom-color:var(--rose)}
-textarea{resize:vertical; min-height:70px}
-.radio{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px}
-.radio label{
-  margin:0; text-transform:none; letter-spacing:0; font-size:15px; color:var(--ink);
-  border:1px solid rgba(167,178,156,.55); padding:12px 20px; cursor:pointer; transition:.2s; flex:1; min-width:130px; text-align:center;
-}
-.radio input{position:absolute; opacity:0}
-.radio input:checked + span{color:var(--ink)}
-.radio label:has(input:checked){background:var(--sage-l); border-color:var(--sage)}
-button{
-  margin-top:32px; width:100%; padding:16px; border:1px solid var(--sage);
-  background:var(--sage); color:#FBF8F2; font:inherit; font-size:13px; letter-spacing:.22em;
-  text-transform:uppercase; cursor:pointer; transition:.2s;
-}
-button:hover{background:#98A48C; border-color:#98A48C}
-.note{margin:14px 0 0; font-size:12px; color:var(--muted); text-align:center}
-
-/* ---- footer ---- */
-footer{padding:60px 0 20px; text-align:center; color:var(--muted); font-size:13px; letter-spacing:.14em}
-footer .big{font-family:'Cormorant Garamond',serif; font-size:30px; font-style:italic; color:var(--rose); letter-spacing:0; margin-bottom:10px}
-
-@media(max-width:520px){
-  .tl li{padding-left:64px}
-  .tl .time{left:-64px; width:52px; font-size:19px}
-  .countdown{gap:14px}
-  .countdown b{font-size:32px}
-  section{padding:42px 0}
-}
-
-/* ---- конверт-открытие ---- */
-html.intro-locked,body.intro-locked{overflow:hidden}
-#envelope-intro{
-  position:fixed; inset:0; z-index:100; overflow:hidden;
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:38px;
-  background:
-    radial-gradient(120% 70% at 50% 30%, #FBF8F2 0%, rgba(251,248,242,0) 60%),
-    linear-gradient(180deg,#F9F6F0 0%, var(--cream) 45%, var(--cream2) 100%);
+    radial-gradient(120% 70% at 50% 30%,#FFFDF8 0%,rgba(255,253,248,0) 60%),
+    linear-gradient(180deg,#F9F6F0 0%,var(--cream) 45%,var(--cream2) 100%);
   transition:opacity .7s ease;
 }
-#envelope-intro::before{content:""; position:absolute; inset:18px; border:1px solid rgba(167,178,156,.3); pointer-events:none}
-.env-stage{position:relative; perspective:900px; width:min(340px, 80vw); aspect-ratio:1.55; cursor:pointer}
-.env-back{position:absolute; inset:0; border-radius:8px; background:linear-gradient(180deg,#F4EEE3 0%,#EDE5D6 100%); border:1px solid rgba(167,178,156,.5)}
+#intro::before{content:"";position:absolute;inset:18px;border:1px solid rgba(167,178,156,.3);pointer-events:none}
+.env-stage{position:relative;perspective:900px;width:min(340px,80vw);aspect-ratio:1.55;cursor:pointer;outline:none}
+.env-stage:focus-visible{outline:2px solid var(--sage);outline-offset:10px;border-radius:8px}
+.env-back{position:absolute;inset:0;border-radius:8px;background:linear-gradient(180deg,#F4EEE3,#EDE5D6);border:1px solid rgba(167,178,156,.5);box-shadow:0 18px 40px -20px rgba(90,84,70,.45)}
 .letter{
-  position:absolute; left:6%; right:6%; top:4%; height:92%; z-index:1;
-  background:#FDFAF3; border:1px solid rgba(167,178,156,.5); border-radius:6px;
+  position:absolute;left:6%;right:6%;top:4%;height:92%;z-index:1;
+  background:#FDFAF3;border:1px solid rgba(167,178,156,.5);border-radius:6px;
   box-shadow:0 10px 24px -12px rgba(90,84,70,.35);
-  transform:translateY(0); transition:transform .95s cubic-bezier(.23,.7,.25,1) .55s;
+  transition:transform .95s cubic-bezier(.23,.7,.25,1) .55s;
 }
-.letter-top{position:absolute; left:0; right:0; top:6%; display:flex; flex-direction:column; align-items:center; gap:8px}
-.l-star{color:var(--rose); font-size:13px}
-.l-eyebrow{font-size:10px; letter-spacing:.34em; text-transform:uppercase; color:var(--muted)}
-.l-names{font-family:'Cormorant Garamond',Georgia,serif; font-weight:300; font-size:26px; line-height:1.15; color:var(--ink); text-align:center}
-.l-names em{font-style:italic; color:var(--rose)}
-.pocket{position:absolute; left:0; right:0; top:57%; bottom:0; z-index:2; background:linear-gradient(180deg,#F6F1E6 0%,#EFE7D9 100%); border:1px solid rgba(167,178,156,.45)}
-.folds{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
-.folds line{stroke:rgba(167,178,156,.45); stroke-width:1px}
+.letter-top{position:absolute;left:0;right:0;top:12%;display:flex;flex-direction:column;align-items:center;gap:8px}
+.l-star{color:var(--rose);font-size:13px}
+.l-eyebrow{font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted)}
+.l-names{font-family:var(--serif);font-size:26px;line-height:1.15;text-align:center}
+.l-names em{font-style:italic;color:var(--rose)}
+.l-date{font-size:12px;letter-spacing:.2em;color:var(--muted);margin-top:4px}
+.pocket{position:absolute;left:0;right:0;top:57%;bottom:0;z-index:2;background:linear-gradient(180deg,#F6F1E6,#EFE7D9);border:1px solid rgba(167,178,156,.45);border-radius:0 0 8px 8px}
+.folds{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.folds line{stroke:rgba(167,178,156,.45);stroke-width:1px}
 .flap{
-  position:absolute; left:0; right:0; top:0; height:62%; z-index:3;
-  transform-origin:50% 0; clip-path:polygon(0 0, 100% 0, 50% 94%);
-  background:linear-gradient(180deg,#F7F2E9 0%,#F1EADB 100%);
+  position:absolute;left:0;right:0;top:0;height:62%;z-index:3;
+  transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 94%);
+  background:linear-gradient(180deg,#F7F2E9,#F1EADB);
   filter:drop-shadow(0 3px 4px rgba(90,84,70,.18));
   transition:transform .85s cubic-bezier(.5,.05,.3,1) .06s;
 }
 .seal{
-  position:absolute; left:50%; top:76%; width:16%; aspect-ratio:1; transform:translate(-50%,-50%);
-  border-radius:50%; display:flex; align-items:center; justify-content:center; color:#FBF8F2;
-  background:radial-gradient(circle at 32% 28%, #D6B6AE, #C2A19A 55%, #B4938C 100%);
-  box-shadow:0 3px 8px rgba(90,70,64,.3), inset 0 0 0 1px rgba(251,248,242,.35);
-  font-family:'Cormorant Garamond',Georgia,serif; font-size:16px; line-height:1;
+  position:absolute;left:50%;top:76%;width:17%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;color:#FBF8F2;
+  background:radial-gradient(circle at 32% 28%,#D9B9B1,#C2A19A 55%,#B4938C 100%);
+  box-shadow:0 3px 8px rgba(90,70,64,.3),inset 0 0 0 1px rgba(251,248,242,.35);
+  font-family:var(--serif);font-size:18px;line-height:1;
 }
-.seal::after{content:""; position:absolute; inset:4px; border-radius:50%; border:1px solid rgba(251,248,242,.45)}
-.env-hint{margin:0; font-size:12px; letter-spacing:.28em; text-transform:uppercase; color:var(--muted); animation:introPulse 2.6s ease-in-out infinite}
-@keyframes introPulse{0%,100%{opacity:.5}50%{opacity:1}}
-#envelope-intro.opened .env-hint{animation:none; opacity:0; transition:opacity .4s}
-#envelope-intro.opened .flap{transform:rotateX(-180deg); z-index:0}
-#envelope-intro.opened .letter{transform:translateY(-75%)}
-#envelope-intro.done{opacity:0; pointer-events:none}
-#envelope-intro.gone{display:none}
-@media (prefers-reduced-motion: reduce){
-  #envelope-intro,.flap,.letter,#envelope-intro.opened .env-hint{transition-duration:.2s; transition-delay:0s}
-  .env-hint{animation:none}
+.seal::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(251,248,242,.45)}
+.env-hint{margin:0;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+#intro.opened .env-hint{animation:none;opacity:0;transition:opacity .4s}
+#intro.opened .flap{transform:rotateX(-180deg);z-index:0}
+#intro.opened .letter{transform:translateY(-75%)}
+#intro.done{opacity:0;pointer-events:none}
+#intro.gone{display:none}
+
+/* ---------- Hero ---------- */
+.hero{
+  min-height:100vh;min-height:100svh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:72px 20px 110px;
+  background:
+    radial-gradient(120% 70% at 50% 0%,#FFFDF8 0%,rgba(255,253,248,0) 60%),
+    linear-gradient(180deg,#F9F6F0 0%,var(--cream) 50%,var(--cream2) 100%);
+}
+.hero-frame{position:absolute;inset:22px;border:1px solid rgba(167,178,156,.35);pointer-events:none}
+.hero-frame i{position:absolute;width:28px;height:28px;border-color:var(--sage-d);border-style:solid;border-width:0}
+.hero-frame i:nth-child(1){left:-1px;top:-1px;border-left-width:2px;border-top-width:2px}
+.hero-frame i:nth-child(2){right:-1px;top:-1px;border-right-width:2px;border-top-width:2px}
+.hero-frame i:nth-child(3){left:-1px;bottom:-1px;border-left-width:2px;border-bottom-width:2px}
+.hero-frame i:nth-child(4){right:-1px;bottom:-1px;border-right-width:2px;border-bottom-width:2px}
+.hero .eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
+.hero h1{font-size:clamp(46px,12vw,88px);line-height:1;letter-spacing:.01em}
+.hero h1 em{display:block;font-style:italic;font-size:.4em;color:var(--rose);margin:12px 0;letter-spacing:.06em}
+.hero .date{
+  margin-top:30px;display:flex;align-items:center;gap:16px;
+  font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink2);
+}
+.hero .date::before,.hero .date::after{content:"";height:1px;width:48px;background:var(--rose)}
+.hero .place{margin-top:8px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage-d)}
+.countdown{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;width:min(340px,100%)}
+.countdown>div{background:rgba(251,248,242,.75);border:1px solid rgba(167,178,156,.4);border-radius:4px;padding:14px 6px 12px}
+.countdown b{display:block;font-family:var(--serif);font-size:40px;font-weight:400;line-height:1}
+.countdown small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.scroll-hint{
+  position:absolute;bottom:40px;left:50%;transform:translateX(-50%);
+  font-family:var(--serif);font-style:italic;font-size:17px;color:var(--rose);letter-spacing:.04em;
+  animation:pulse 2.6s ease-in-out infinite;white-space:nowrap;
+}
+
+/* ---------- Приветствие ---------- */
+.lead{font-size:19px;text-align:center;color:var(--ink2)}
+.lead p+p{margin-top:18px}
+.names{font-family:var(--serif);font-size:30px;font-style:italic;text-align:center;color:var(--rose-d);margin-top:36px}
+
+/* ---------- Программа ---------- */
+.event{
+  display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;
+  background:var(--paper);border:1px solid rgba(167,178,156,.35);border-radius:6px;
+  padding:26px 26px 24px;margin-top:18px;
+  box-shadow:0 14px 30px -26px rgba(90,84,70,.5);
+}
+.ev-time{font-family:var(--serif);font-size:34px;line-height:1;color:var(--sage-d);padding-right:20px;border-right:1px solid var(--sage-l)}
+.event h3{font-size:26px;margin-bottom:6px}
+.event p{color:var(--ink2);font-size:15px}
+.event a{color:var(--ink);text-decoration:none;border-bottom:1px dashed var(--rose);transition:color .25s,border-color .25s}
+.event a:hover,.event a:focus-visible{color:var(--rose-d);border-color:var(--rose-d)}
+.between{text-align:center;font-size:14px;color:var(--muted);margin-top:30px;font-style:italic}
+
+/* ---------- Анкета ---------- */
+.rsvp{
+  background:var(--paper);border:1px solid rgba(167,178,156,.35);border-radius:8px;
+  padding:40px 28px;box-shadow:0 20px 40px -30px rgba(90,84,70,.5);
+}
+.rsvp h2{font-size:38px;text-align:center}
+.rsvp .sub{text-align:center;color:var(--ink2);font-size:14px;margin:10px 0 28px;letter-spacing:.04em}
+.field{margin-top:22px}
+label.lbl{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input[type=text],textarea{
+  width:100%;background:transparent;border:0;border-bottom:1px solid rgba(167,178,156,.7);
+  padding:8px 2px;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .2s;
+}
+input[type=text]:focus,textarea:focus{border-bottom-color:var(--rose)}
+input::placeholder,textarea::placeholder{color:#A7A49A}
+textarea{resize:vertical;min-height:70px}
+.radio{display:flex;gap:12px;flex-wrap:wrap}
+.opt{position:relative;flex:1 1 150px;text-align:center;cursor:pointer;border:1px solid rgba(167,178,156,.6);border-radius:4px;padding:14px 16px;font-size:14px;transition:background .2s,border-color .2s}
+.opt:hover{background:var(--cream2)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:checked){background:var(--sage-l);border-color:var(--sage-d)}
+.opt:has(input:focus-visible){outline:2px solid var(--sage);outline-offset:2px}
+.btn{
+  margin-top:34px;width:100%;padding:16px;border:1px solid var(--sage-d);border-radius:3px;
+  background:var(--sage);color:#FBF8F2;font-size:13px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:background .2s;
+}
+.btn:hover{background:var(--sage-d)}
+.btn:disabled{opacity:.7;cursor:default}
+.note{margin-top:14px;font-size:12px;color:var(--muted);text-align:center}
+.thanks{text-align:center;padding:24px 0;font-family:var(--serif);font-size:26px}
+
+/* ---------- Футер ---------- */
+footer{padding:56px 0 24px;text-align:center;color:var(--ink2);font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+footer .big{font-family:var(--serif);font-size:34px;font-style:italic;text-transform:none;letter-spacing:0;color:var(--rose-d);margin-bottom:8px}
+
+@media (max-width:520px){
+  section{padding:44px 0}
+  .event{grid-template-columns:1fr;gap:12px;padding:22px 20px}
+  .ev-time{border-right:0;padding-right:0;font-size:30px}
+  .rsvp{padding:32px 20px}
+  .countdown{gap:8px}
+  .countdown b{font-size:32px}
+  .hero .date{letter-spacing:.2em;font-size:13px}
 }
 </style>
 </head>
-<body>
+<body class="locked">
 
-<div id="envelope-intro" role="button" tabindex="0" aria-label="Открыть приглашение">
+<div id="intro" role="button" tabindex="0" aria-label="Открыть приглашение">
   <div class="env-stage">
     <div class="env-back"></div>
     <div class="letter">
       <div class="letter-top">
         <span class="l-star">&#10022;</span>
         <span class="l-eyebrow">Приглашение на свадьбу</span>
-        <span class="l-names">Александр<em>&amp;</em>Анна<br><small style="font-size:13px; letter-spacing:.2em; color:#807D74">9 июля 2027</small></span>
+        <span class="l-names">Александр<em>&amp;</em>Анна</span>
+        <span class="l-date">9 июля 2027</span>
       </div>
     </div>
     <div class="pocket"></div>
@@ -226,7 +222,7 @@ html.intro-locked,body.intro-locked{overflow:hidden}
   <h1>Александр<em>&amp;</em>Анна</h1>
   <div class="date">9 июля 2027</div>
   <div class="place">Санкт-Петербург</div>
-  <div class="countdown" id="cd">
+  <div class="countdown" id="cd" aria-label="До свадьбы осталось">
     <div><b id="d">—</b><small>дней</small></div>
     <div><b id="h">—</b><small>часов</small></div>
     <div><b id="m">—</b><small>минут</small></div>
@@ -234,10 +230,10 @@ html.intro-locked,body.intro-locked{overflow:hidden}
   <div class="scroll-hint" aria-hidden="true">✦ листай ниже ✦</div>
 </header>
 
-<div class="wrap">
+<main class="wrap">
 
-  <section>
-    <div class="rule"><span>✦</span></div>
+  <section class="reveal">
+    <div class="ornament"><span>✦</span></div>
     <div class="lead" style="margin-top:34px">
       <p>В этот день мы хотим быть рядом только с теми,<br>кто по-настоящему нам дорог.</p>
       <p>Будем счастливы видеть тебя среди наших гостей.</p>
@@ -245,52 +241,62 @@ html.intro-locked,body.intro-locked{overflow:hidden}
     <div class="names">Александр и Анна</div>
   </section>
 
-  <section>
-    <h2 style="text-align:center; font-size:32px; margin:0 0 4px">Как пройдёт день</h2>
-    <p style="text-align:center; color:var(--muted); font-size:14px; margin:0">9 июля 2027, пятница</p>
+  <section class="reveal">
+    <div class="ornament"><span>✦</span></div>
+    <h2 class="h-section">Как пройдёт день</h2>
+    <p class="kicker">9 июля 2027 · пятница</p>
 
-    <ul class="tl">
-      <li>
-        <span class="time">11:40</span>
+    <article class="event">
+      <div class="ev-time">11:40</div>
+      <div>
         <h3>Торжественная регистрация</h3>
         <p>Адмиралтейский отдел ЗАГС<br>
         <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%201-%D1%8F%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%B0%D1%80%D0%BC%D0%B5%D0%B9%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%206" target="_blank" rel="noopener">1-я Красноармейская ул., 6, лит. Б</a></p>
-      </li>
-      <li>
-        <span class="time">14:30</span>
+      </div>
+    </article>
+
+    <article class="event">
+      <div class="ev-time">14:30</div>
+      <div>
         <h3>Банкет</h3>
         <p>Площадка Event Roof<br>
         <a href="https://yandex.ru/maps/?text=%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%20%D1%80%D0%B5%D0%BA%D0%B8%20%D0%A4%D0%BE%D0%BD%D1%82%D0%B0%D0%BD%D0%BA%D0%B8%2C%2059" target="_blank" rel="noopener">наб. реки Фонтанки, 59, БЦ «Лениздат», 6 этаж</a></p>
-      </li>
-    </ul>
+      </div>
+    </article>
 
-    <p style="text-align:center; font-size:14px; color:var(--muted); margin-top:34px">
-      Между регистрацией и банкетом — почти три часа, успеешь пройтись по центру.
-    </p>
+    <p class="between">Между регистрацией и банкетом — почти три часа, успеешь пройтись по центру.</p>
   </section>
 
-  <section class="rsvp">
-    <h2>Ты придёшь?</h2>
-    <p class="sub">Ответь до 1 июня 2027 — поможешь нам всё рассчитать</p>
+  <section class="reveal">
+    <form class="rsvp" id="rsvp">
+      <h2>Ты придёшь?</h2>
+      <p class="sub">Ответь до 1 июня 2027 — поможешь нам всё рассчитать</p>
 
-    <form id="rsvp">
-      <label for="name">Имя</label>
-      <input type="text" id="name" name="name" placeholder="Как тебя представить" required>
-
-      <label>Придёшь?</label>
-      <div class="radio">
-        <label><input type="radio" name="go" value="Буду" checked><span>Буду</span></label>
-        <label><input type="radio" name="go" value="К сожалению, не смогу"><span>Не смогу</span></label>
+      <div class="field">
+        <label class="lbl" for="name">Имя</label>
+        <input type="text" id="name" name="name" placeholder="Как тебя представить" required>
       </div>
 
-      <label for="with">С кем придёшь</label>
-      <input type="text" id="with" name="with" placeholder="Один / с парой / с детьми — как удобно">
+      <div class="field">
+        <span class="lbl">Придёшь?</span>
+        <div class="radio">
+          <label class="opt"><input type="radio" name="go" value="Буду" checked><span>Буду</span></label>
+          <label class="opt"><input type="radio" name="go" value="К сожалению, не смогу"><span>Не смогу</span></label>
+        </div>
+      </div>
 
-      <label for="food">Еда и напитки</label>
-      <textarea id="food" name="food" placeholder="Аллергии, что не ешь, что пьёшь"></textarea>
+      <div class="field">
+        <label class="lbl" for="with">С кем придёшь</label>
+        <input type="text" id="with" name="with" placeholder="Один / с парой / с детьми — как удобно">
+      </div>
 
-      <button type="submit">Отправить ответ</button>
-      <p class="note">Откроется письмо — просто нажми «Отправить».</p>
+      <div class="field">
+        <label class="lbl" for="food">Еда и напитки</label>
+        <textarea id="food" name="food" placeholder="Аллергии, что не ешь, что пьёшь"></textarea>
+      </div>
+
+      <button class="btn" type="submit">Отправить ответ</button>
+      <p class="note">Ответ придёт нам сразу после нажатия.</p>
     </form>
   </section>
 
@@ -298,80 +304,94 @@ html.intro-locked,body.intro-locked{overflow:hidden}
     <div class="big">До встречи 9 июля</div>
     Санкт-Петербург · 2027
   </footer>
-</div>
+</main>
 
 <script>
-// ---- обратный отсчёт ----
-const TARGET = new Date('2027-07-09T11:40:00+03:00');
-const p = n => String(n).padStart(2,'0');
-function tick(){
-  const ms = TARGET - Date.now();
-  if(ms <= 0){ document.getElementById('cd').innerHTML = '<div><b>Сегодня</b></div>'; return; }
-  document.getElementById('d').textContent = Math.floor(ms/86400000);
-  document.getElementById('h').textContent = p(Math.floor(ms/3600000)%24);
-  document.getElementById('m').textContent = p(Math.floor(ms/60000)%60);
-}
-tick(); setInterval(tick, 30000);
+(() => {
+  const $ = id => document.getElementById(id);
 
-// ---- анкета: собирает письмо ----
-// ЗАМЕНИ на свою почту
-const TG_TOKEN = '9046982816:AAEz0XYDNa9S4gZP1ErV9J_HoR2WEov5MXQ';   // токен от BotFather
-const TG_CHAT  = '295956465';        // твой chat_id
-
-document.getElementById('rsvp').addEventListener('submit', async e => {
-  e.preventDefault();
-  const f = e.target;
-  const btn = f.querySelector('button');
-  const text =
-    '💌 Ответ с приглашения\n\n' +
-    'Имя: ' + f.name.value + '\n' +
-    'Приду: ' + f.querySelector('input[name=go]:checked').value + '\n' +
-    'С кем: ' + (f.with.value || '—') + '\n' +
-    'Еда и напитки: ' + (f.food.value || '—');
-
-  btn.disabled = true; btn.textContent = 'Отправляю…';
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
-      method: 'POST',
-      headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify({chat_id: TG_CHAT, text})
-    });
-    if(!r.ok) throw new Error();
-    f.innerHTML = '<p style="text-align:center;font-size:18px;margin:20px 0">Спасибо! Ответ у нас 💛</p>';
-  } catch {
-    btn.disabled = false; btn.textContent = 'Отправить ответ';
-    alert('Не ушло. Попробуй ещё раз или напиши нам лично.');
+  /* ---- обратный отсчёт ---- */
+  const TARGET = new Date('2027-07-09T11:40:00+03:00');
+  const pad = n => String(n).padStart(2, '0');
+  function tick(){
+    const ms = TARGET - Date.now();
+    if (ms <= 0) {
+      $('cd').innerHTML = '<div style="grid-column:1/-1"><b>Сегодня!</b></div>';
+      return;
+    }
+    $('d').textContent = Math.floor(ms / 86400000);
+    $('h').textContent = pad(Math.floor(ms / 3600000) % 24);
+    $('m').textContent = pad(Math.floor(ms / 60000) % 60);
   }
-});
+  tick();
+  setInterval(tick, 30000);
 
-
-// ---- конверт: вступление ----
-const intro = document.getElementById('envelope-intro');
-if(intro){
-  const lock = on => {
-    ['intro-locked'].forEach(c => {
-      document.documentElement.classList.toggle(c, on);
-      document.body.classList.toggle(c, on);
-    });
-  };
+  /* ---- конверт ---- */
+  const intro = $('intro');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let opened = false;
-  const openIntro = () => {
-    if(opened) return;
+  function openIntro(){
+    if (opened) return;
     opened = true;
     intro.classList.add('opened');
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     setTimeout(() => {
-      intro.classList.add('done');   // растворяем и показываем страницу
-      lock(false);
+      intro.classList.add('done');
+      document.body.classList.remove('locked');
       setTimeout(() => intro.classList.add('gone'), 800);
-    }, reduce ? 350 : 1900);          // ждём: клапан + письмо выехали
-  };
-  lock(true);
+    }, reduce ? 350 : 1900);
+  }
   intro.addEventListener('click', openIntro);
   intro.addEventListener('keydown', e => {
-    if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIntro(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openIntro(); }
   });
-}
+
+  /* ---- появление блоков при прокрутке ---- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('on'));
+  }
+
+  /* ---- анкета ---- */
+  // ВНИМАНИЕ: токен в коде страницы виден всем. Его нужно перевыпустить у @BotFather
+  // (/revoke) и вставить новый, либо лучше отправлять ответ через свой сервер/форму.
+  const TG_TOKEN = 'ВСТАВЬ_НОВЫЙ_ТОКЕН';
+  const TG_CHAT  = '295956465';
+
+  $('rsvp').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target;
+    const btn = f.querySelector('button');
+    const text =
+      '💌 Ответ с приглашения\n\n' +
+      'Имя: ' + f.name.value + '\n' +
+      'Приду: ' + f.querySelector('input[name=go]:checked').value + '\n' +
+      'С кем: ' + (f.with.value || '—') + '\n' +
+      'Еда и напитки: ' + (f.food.value || '—');
+
+    btn.disabled = true;
+    btn.textContent = 'Отправляю…';
+    try {
+      const r = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: TG_CHAT, text })
+      });
+      if (!r.ok) throw new Error('bad status');
+      f.innerHTML = '<p class="thanks">Спасибо! Ответ у нас 💛</p>';
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = 'Отправить ответ';
+      alert('Не ушло. Попробуй ещё раз или напиши нам лично.');
+    }
+  });
+})();
 </script>
 </body>
 </html>
